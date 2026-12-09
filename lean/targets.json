@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-064145-1F07-ManjuSharmaConjecture41CyclotomicDeterminant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the coefficient matrix $A$ defined below, Manju and Sharma conjecture that\n$$\n|\\det A| =\n\\begin{cases}\n2^{2^{e_1}(p-1)} & \\text{if } 1\\le e_1\\le r-1 \\text{ and } e_2\\ge 1,\\\\\np^{2^{r-1}} & \\text{if } e_1\\ge r \\text{ and } e_2=0,\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$\nThe original conjecture gives each value up to sign, since reordering the rows can change the sign of the determinant.",
+          "title": "Manju–Sharma Conjecture 4.1 on the determinant of the cyclotomic coefficient matrix for conductors 2ʳp",
+          "value": "The formula would give the lattice index of the image of multiplication by the difference of the two conjugates of the primitive root. This is the determinant used in the paper's adjugate tests for inner twisted derivations."
+        },
+        "zh": {
+          "statement": "令 $A$ 为下文定义的系数矩阵。Manju 和 Sharma 猜想\n$$\n|\\det A| =\n\\begin{cases}\n2^{2^{e_1}(p-1)} & \\text{若 } 1\\le e_1\\le r-1 \\text{ 且 } e_2\\ge 1,\\\\\np^{2^{r-1}} & \\text{若 } e_1\\ge r \\text{ 且 } e_2=0,\\\\\n1 & \\text{其余情形}.\n\\end{cases}\n$$\n原文给出带正负号的值，因为重排行可能改变行列式的符号。",
+          "title": "Manju–Sharma 猜想 4.1：导子为 2ʳp 时的分圆系数矩阵行列式",
+          "value": "该公式给出乘以本原单位根的两个共轭之差所得到的像在整数格中的指数。论文用这个行列式建立内扭导子的伴随矩阵判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Praveen Manju",
+          "Rajendra Kumar Sharma"
+        ],
+        "locator": "arXiv:2412.03507v2, p. 12, §4 and §4.1, Conjecture 4.1.",
+        "path": "README.md",
+        "prior_credit": "Praveen Manju and Rajendra Kumar Sharma proposed Conjecture 4.1. In §4.1 they report SageMath verification for the listed pairs of r and p.",
+        "revision": "6e2a43c5ac1778af32572cebb911a528895f3cad",
+        "sha256": "403924d14dba1a9d69fecdf71cc50d800ca058b62cd62f36847ffec9717a9577"
+      },
+      "state": "preparing",
+      "target_digest": "de07216db5a5e6556df930ac908e31eaafc53690b854f7f98b9871f05b548e00"
+    }
+  }
 }
