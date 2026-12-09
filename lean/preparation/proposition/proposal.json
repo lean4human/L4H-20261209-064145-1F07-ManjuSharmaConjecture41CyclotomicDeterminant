@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r\\ge 1$ be an integer, let $p$ be an odd prime, and put $n=2^r p$. Let $\\zeta$ be a primitive $n$-th root of unity, $K=\\mathbb Q(\\zeta)$, and $\\mathcal O_K=\\mathbb Z[\\zeta]$ its ring of integers.",
+      "id": "cyclotomic-domain",
+      "lean_fragment": "  ∀ (r p : ℕ), 0 < r → p.Prime → p ≠ 2 →\n  let n := 2 ^ r * p\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K]\n    [NeZero n] (ζ : K) (hζ : IsPrimitiveRoot ζ n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N=\\varphi(n)=2^{r-1}(p-1)$ and use the ordered integral basis $(1,\\zeta,\\ldots,\\zeta^{N-1})$.",
+      "id": "integer-ring-and-basis",
+      "lean_fragment": "    let A := Algebra.leftMulMatrix hζ.integralPowerBasis.basis (z ^ v - z ^ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take distinct $\\mathbb Z$-algebra endomorphisms $\\sigma,\\tau$ of $\\mathcal O_K$ with $\\sigma(\\zeta)=\\zeta^u$ and $\\tau(\\zeta)=\\zeta^v$, where $0<u<v<n$ and $\\gcd(u,n)=\\gcd(v,n)=1$.",
+      "id": "distinct-twist-representatives",
+      "lean_fragment": "    u < n → v < n → Nat.Coprime u n → Nat.Coprime v n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $v-u=2^{e_1}p^{e_2}m$, with nonnegative integers $e_1,e_2$, a positive integer $m$, and $2\\nmid m$ and $p\\nmid m$.",
+      "id": "positive-factorization",
+      "lean_fragment": "    0 < m → ¬ 2 ∣ m → ¬ p ∣ m → v = u + 2 ^ e₁ * p ^ e₂ * m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A=(a_{ij})_{0\\le i,j<N}$ be the matrix of multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$ on $\\mathcal O_K$ in that basis.",
+      "id": "integral-multiplication-matrix",
+      "lean_fragment": "    let A := Algebra.leftMulMatrix hζ.integralPowerBasis.basis (z ^ v - z ^ u)\n    A.det.natAbs =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^{2^{e_1}(p-1)} & \\text{if } 1\\le e_1\\le r-1 \\text{ and } e_2\\ge 1,\\\\",
+      "id": "two-power-branch",
+      "lean_fragment": "      if 1 ≤ e₁ ∧ e₁ ≤ r - 1 ∧ 1 ≤ e₂ then 2 ^ (2 ^ e₁ * (p - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p^{2^{r-1}} & \\text{if } e_1\\ge r \\text{ and } e_2=0,\\\\",
+      "id": "odd-prime-branch",
+      "lean_fragment": "      else if r ≤ e₁ ∧ e₂ = 0 then p ^ (2 ^ (r - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1 & \\text{otherwise}.\n\\end{cases}\n$$\nThe original conjecture gives each value up to sign, since reordering the rows can change the sign of the determinant.",
+      "id": "remaining-branch-and-sign",
+      "lean_fragment": "    A.det.natAbs =\n      if 1 ≤ e₁ ∧ e₁ ≤ r - 1 ∧ 1 ≤ e₂ then 2 ^ (2 ^ e₁ * (p - 1))\n      else if r ≤ e₁ ∧ e₂ = 0 then p ^ (2 ^ (r - 1))\n      else 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e2a43c5ac1778af32572cebb911a528895f3cad",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes the three determinant magnitudes on the integral power basis. A separate complete Lean proof computes the magnitude via the norm of the difference of the two powers of the root.",
+      "credit": "Praveen Manju and Rajendra Kumar Sharma state Conjecture 4.1 in arXiv:2412.03507v2, 9 April 2026, §4.1, page 12. Page 13 reports their SageMath computations for nine pairs (r,p).",
+      "motivation": "The absolute determinant gives the index of the image of multiplication by the difference of two conjugates of a primitive root in its integer lattice. The paper uses this matrix in its adjugate tests for inner twisted derivations.",
+      "statement": "For the coefficient matrix $A$ defined below, Manju and Sharma conjecture that\n$$\n|\\det A| =\n\\begin{cases}\n2^{2^{e_1}(p-1)} & \\text{if } 1\\le e_1\\le r-1 \\text{ and } e_2\\ge 1,\\\\\np^{2^{r-1}} & \\text{if } e_1\\ge r \\text{ and } e_2=0,\\\\\n1 & \\text{otherwise}.\n\\end{cases}\n$$\nThe original conjecture gives each value up to sign, since reordering the rows can change the sign of the determinant.",
+      "title": "Manju–Sharma Conjecture 4.1 on the determinant of the cyclotomic coefficient matrix for conductors 2ʳp"
+    },
+    "zh": {
+      "contribution": "Lean 命题在分圆整数环的有序整幂基下表述行列式绝对值的三个分支。完整 Lean 证明通过两个单位根幂之差的范数计算该绝对值。",
+      "credit": "Praveen Manju 和 Rajendra Kumar Sharma 在 2026 年 4 月 9 日的 arXiv:2412.03507v2 第 12 页第 4.1 节陈述了猜想 4.1。第 13 页记录作者对九组参数进行的 SageMath 计算。",
+      "motivation": "该行列式绝对值给出在分圆整数环中乘以本原单位根的两个共轭之差所得的像的指数。原论文用这一矩阵建立内扭导子的伴随矩阵判据。",
+      "statement": "令 $A$ 为下文定义的系数矩阵。Manju 和 Sharma 猜想\n$$\n|\\det A| =\n\\begin{cases}\n2^{2^{e_1}(p-1)} & \\text{若 } 1\\le e_1\\le r-1 \\text{ 且 } e_2\\ge 1,\\\\\np^{2^{r-1}} & \\text{若 } e_1\\ge r \\text{ 且 } e_2=0,\\\\\n1 & \\text{其余情形}.\n\\end{cases}\n$$\n原文给出带正负号的值，因为重排行可能改变行列式的符号。",
+      "title": "Manju–Sharma 猜想 4.1：导子为 2ʳp 时的分圆系数矩阵行列式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-064145-1F07-ManjuSharmaConjecture41CyclotomicDeterminant",
+  "review_scope": {
+    "boundary_cases": "The r = 1 conductor is included and makes the first branch empty. The cases n = 12 and n = 6 exhibit the orders two and p, and 0 < v−u < n excludes order one.",
+    "correspondence": {
+      "conclusion": "The absolute determinant is 2^(2^e₁(p−1)) in the first branch, p^(2^(r−1)) in the second branch and one in the remaining branch, as conjectured on page 12.",
+      "correspondence": "The primitive root gives the integral power basis of length φ(n). The exponent representatives determine the endomorphisms on its generator. The coordinate definition matches Algebra.leftMulMatrix and natAbs accounts for the permitted sign.",
+      "definitions": "The root ζ has order n = 2^r p and ℚ(ζ) has integer ring ℤ[ζ]. The matrix is multiplication by the difference between the two images of ζ, expressed in the integral power basis.",
+      "hypotheses": "The exponent r is positive, p is odd prime, and u,v are distinct reduced residues in increasing order. The positive difference equals 2^e₁ p^e₂ m with m positive and coprime to both primes.",
+      "reviewer": "site-review-puAtTaM7DwNLULlM-AlOXI_qQQCjZoSFCSiW3rimQGI",
+      "scope": "The target covers all three branches of Conjecture 4.1 at every allowed conductor. The related conjectures about derivations and the separate determinant formula for prime powers retain their own statement numbers.",
+      "source_statement": "Praveen Manju and Rajendra Kumar Sharma, Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2, §§4–4.1, page 12, Conjecture 4.1."
+    },
+    "dependencies": "The target imports Mathlib's cyclotomic integer-ring construction, integral power basis, and multiplication matrix. The complete proof uses Mathlib's exact root order, field norm and cyclotomic polynomial evaluations.",
+    "domains": "The conductor parameters, representative exponents, valuations and cofactor are natural numbers. The field is cyclotomic over ℚ, the basis belongs to its ring of integers, and the matrix and determinant are over ℤ.",
+    "nonvacuity": "In the indicated cyclotomic fields the unit pairs (n,u,v) = (12,1,7), (6,1,5), and (12,5,7) respectively realize each of the determinant branches.",
+    "preparer": "site-publication-6e2a43c5ac1778af32572cebb911a528895f3cad",
+    "reviewer": "site-review-puAtTaM7DwNLULlM-AlOXI_qQQCjZoSFCSiW3rimQGI",
+    "source_sha256": "403924d14dba1a9d69fecdf71cc50d800ca058b62cd62f36847ffec9717a9577",
+    "target_digest": "de07216db5a5e6556df930ac908e31eaafc53690b854f7f98b9871f05b548e00"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Praveen Manju",
+      "Rajendra Kumar Sharma"
+    ],
+    "locator": "arXiv:2412.03507v2, p. 12, §4 and §4.1, Conjecture 4.1.",
+    "path": "README.md",
+    "prior_credit": "Praveen Manju and Rajendra Kumar Sharma proposed Conjecture 4.1. In §4.1 they report SageMath verification for the listed pairs of r and p.",
+    "revision": "6e2a43c5ac1778af32572cebb911a528895f3cad",
+    "sha256": "403924d14dba1a9d69fecdf71cc50d800ca058b62cd62f36847ffec9717a9577"
+  },
+  "source_digest": "403924d14dba1a9d69fecdf71cc50d800ca058b62cd62f36847ffec9717a9577",
+  "sources": {
+    "README.md": {
+      "sha256": "403924d14dba1a9d69fecdf71cc50d800ca058b62cd62f36847ffec9717a9577"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic\n\n/-- Manju and Sharma, arXiv:2412.03507v2, Conjecture 4.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r p : ℕ), 0 < r → p.Prime → p ≠ 2 →\n  let n := 2 ^ r * p\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {n} ℚ K]\n    [NeZero n] (ζ : K) (hζ : IsPrimitiveRoot ζ n),\n  let z := hζ.toInteger\n  ∀ (u v e₁ e₂ m : ℕ),\n    u < n → v < n → Nat.Coprime u n → Nat.Coprime v n →\n    0 < m → ¬ 2 ∣ m → ¬ p ∣ m → v = u + 2 ^ e₁ * p ^ e₂ * m →\n    let A := Algebra.leftMulMatrix hζ.integralPowerBasis.basis (z ^ v - z ^ u)\n    A.det.natAbs =\n      if 1 ≤ e₁ ∧ e₁ ≤ r - 1 ∧ 1 ≤ e₂ then 2 ^ (2 ^ e₁ * (p - 1))\n      else if r ≤ e₁ ∧ e₂ = 0 then p ^ (2 ^ (r - 1))\n      else 1\n",
+    "state": "preparing",
+    "target_digest": "de07216db5a5e6556df930ac908e31eaafc53690b854f7f98b9871f05b548e00"
+  },
+  "target_id": "proposition"
+}
