@@ -24,6 +24,30 @@
           "value": "该公式给出乘以本原单位根的两个共轭之差所得到的像在整数格中的指数。论文用这个行列式建立内扭导子的伴随矩阵判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The r = 1 conductor is included and makes the first branch empty. The cases n = 12 and n = 6 exhibit the orders two and p, and 0 < v−u < n excludes order one.",
+        "correspondence": {
+          "conclusion": "The absolute determinant is 2^(2^e₁(p−1)) in the first branch, p^(2^(r−1)) in the second branch and one in the remaining branch, as conjectured on page 12.",
+          "correspondence": "The primitive root gives the integral power basis of length φ(n). The exponent representatives determine the endomorphisms on its generator. The coordinate definition matches Algebra.leftMulMatrix and natAbs accounts for the permitted sign.",
+          "definitions": "The root ζ has order n = 2^r p and ℚ(ζ) has integer ring ℤ[ζ]. The matrix is multiplication by the difference between the two images of ζ, expressed in the integral power basis.",
+          "hypotheses": "The exponent r is positive, p is odd prime, and u,v are distinct reduced residues in increasing order. The positive difference equals 2^e₁ p^e₂ m with m positive and coprime to both primes.",
+          "reviewer": "site-review-puAtTaM7DwNLULlM-AlOXI_qQQCjZoSFCSiW3rimQGI",
+          "scope": "The target covers all three branches of Conjecture 4.1 at every allowed conductor. The related conjectures about derivations and the separate determinant formula for prime powers retain their own statement numbers.",
+          "source_statement": "Praveen Manju and Rajendra Kumar Sharma, Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2, §§4–4.1, page 12, Conjecture 4.1."
+        },
+        "dependencies": "The target imports Mathlib's cyclotomic integer-ring construction, integral power basis, and multiplication matrix. The complete proof uses Mathlib's exact root order, field norm and cyclotomic polynomial evaluations.",
+        "domains": "The conductor parameters, representative exponents, valuations and cofactor are natural numbers. The field is cyclotomic over ℚ, the basis belongs to its ring of integers, and the matrix and determinant are over ℤ.",
+        "evidence": {
+          "audit_sha256": "64b8c3310a16647d535c4d9d5dd74272c5de79730bdd0762426beef188d42d1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80daa716bf49e6c34a2c1b23c8a08c160b9878769056ddaf529120078c63ec2d"
+        },
+        "nonvacuity": "In the indicated cyclotomic fields the unit pairs (n,u,v) = (12,1,7), (6,1,5), and (12,5,7) respectively realize each of the determinant branches.",
+        "preparer": "site-publication-6e2a43c5ac1778af32572cebb911a528895f3cad",
+        "reviewer": "site-review-puAtTaM7DwNLULlM-AlOXI_qQQCjZoSFCSiW3rimQGI",
+        "source_sha256": "403924d14dba1a9d69fecdf71cc50d800ca058b62cd62f36847ffec9717a9577",
+        "target_digest": "de07216db5a5e6556df930ac908e31eaafc53690b854f7f98b9871f05b548e00"
+      },
       "source": {
         "authors": [
           "Praveen Manju",
@@ -35,7 +59,7 @@
         "revision": "6e2a43c5ac1778af32572cebb911a528895f3cad",
         "sha256": "403924d14dba1a9d69fecdf71cc50d800ca058b62cd62f36847ffec9717a9577"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "de07216db5a5e6556df930ac908e31eaafc53690b854f7f98b9871f05b548e00"
     }
   }
